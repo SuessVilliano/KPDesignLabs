@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>KP Design Lab — Kaira's Playbook &amp; Admin Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f6f6f8; --bg3:#efeff2;
+  --ink:#17171c; --ink2:#3f3f46; --muted:#6b6b76;
+  --line:#e4e4e7; --line2:#d4d4d8;
+  --accent:#5b4dff; --accent-ink:#4638e6; --accent-soft:#efedff;
+  --teal:#0f766e; --teal-soft:#e6f4f1;
+  --amber:#92400e; --amber-soft:#fdf3e3;
+  --rose:#9f1239; --rose-soft:#fdf2f4;
+  --gold:#a16207;
+  --card:#ffffff;
+  --shadow:0 1px 2px rgba(20,20,30,.05),0 8px 28px rgba(20,20,30,.06);
+  --radius:18px;
+}
+html[data-theme="dark"]{
+  --bg:#121218; --bg2:#1a1a21; --bg3:#22222b;
+  --ink:#f4f4f5; --ink2:#d4d4d8; --muted:#a1a1aa;
+  --line:#2c2c36; --line2:#3a3a46;
+  --accent:#a79dff; --accent-ink:#c4bfff; --accent-soft:#26224a;
+  --teal:#2dd4bf; --teal-soft:#12312e;
+  --amber:#fbbf24; --amber-soft:#33270f;
+  --rose:#fb7185; --rose-soft:#3a1620;
+  --card:#1a1a21;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent-ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+h1,h2,h3{line-height:1.12;margin:0}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:.1px}
+h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+h3{font-size:1.05rem}
+p{margin:.45rem 0}
+.small{font-size:.86rem;color:var(--muted)}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:.82rem}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:1.05rem;flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:600;padding:9px 11px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--bg2)}
+.theme-btn{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.88rem}
+/* Hero */
+.hero{padding:38px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.45fr .85fr;gap:22px;align-items:start}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.3rem,6vw,3.7rem)}
+.hero h1 em{font-style:normal;color:var(--accent-ink)}
+.lede{font-size:1.08rem;color:var(--ink2);max-width:62ch;margin-top:12px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 12px;font-size:.84rem;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.ok{background:#16a34a}.dot.wait{background:#d97706}.dot.block{background:#e11d48}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.panel h3{margin-bottom:8px}
+.status-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.status-row:last-child{border-bottom:0}
+.status-row b{font-size:.93rem}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap;height:fit-content}
+.tag.ok{background:var(--teal-soft);color:var(--teal)}
+.tag.wait{background:var(--amber-soft);color:var(--amber)}
+.tag.block{background:var(--rose-soft);color:var(--rose)}
+.tag.info{background:var(--accent-soft);color:var(--accent-ink)}
+/* Sections */
+section{padding:34px 0 6px}
+.sec-head{max-width:70ch;margin-bottom:18px}
+.sec-head p{color:var(--ink2)}
+.label{font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px}
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.step b{display:block;margin-bottom:4px}
+.step p{font-size:.9rem;color:var(--ink2)}
+/* Grids */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:6px}
+.card p,.card li{font-size:.93rem;color:var(--ink2)}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:4px 0}
+.icon{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;margin-bottom:12px}
+.icon svg{width:21px;height:21px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin-top:10px;font-size:.88rem}
+.kv dt{font-weight:700;color:var(--ink)}
+.kv dd{margin:0;color:var(--ink2)}
+@media(max-width:480px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}}
+/* Search / filter */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:.95rem;min-height:44px}
+.chip{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.86rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* Approval desk */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:1.6rem;display:block;line-height:1}
+.stat span{font-size:.8rem;color:var(--muted);font-weight:600}
+.queue{display:grid;gap:10px}
+.qitem{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;flex-wrap:wrap}
+.qitem .grow{flex:1 1 260px}
+.qitem b{font-size:.97rem}
+.qitem p{font-size:.88rem;color:var(--ink2);margin:3px 0 0}
+.qactions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border-radius:11px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:.88rem;border:1px solid var(--line2);background:var(--card);color:var(--ink);min-height:40px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent}
+.btn:active{transform:translateY(1px)}
+.qitem.done{opacity:.62}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.86rem;font-weight:600}
+.flow i{font-style:normal;color:var(--muted)}
+/* KB */
+.kb-item{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--card);display:flex;gap:12px;align-items:flex-start}
+.kb-item .grow{flex:1}
+.kb-item b{font-size:.95rem}
+.kb-item p{font-size:.88rem;color:var(--ink2)}
+.copy-btn{flex:none;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:.83rem;min-height:38px}
+.master{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:22px}
+.master h3{color:var(--bg);font-family:"DM Serif Display",serif;font-weight:400;font-size:1.35rem}
+.master p,.master li{color:color-mix(in srgb,var(--bg) 82%,transparent);font-size:.93rem}
+.master .copy-btn{background:var(--bg);color:#17171c;border-color:transparent}
+.master pre{white-space:pre-wrap;font-family:"DM Mono",monospace;font-size:.8rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px;color:#fff;overflow-wrap:anywhere}
+/* Table-like control map */
+.control{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.control>div{padding:18px}
+.control .you{background:var(--teal-soft)}
+.control .auto{background:var(--accent-soft)}
+.control ul{margin:8px 0 0;padding-left:18px;font-size:.92rem;color:var(--ink2)}
+@media(max-width:700px){.control{grid-template-columns:1fr}}
+/* Checklist styled list (not checkboxes) */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;align-items:flex-start}
+.num{width:30px;height:30px;border-radius:9px;background:var(--bg3);display:grid;place-items:center;font-weight:800;font-size:.88rem;flex:none}
+.checklist .grow{flex:1}
+.checklist b{font-size:.96rem}
+.checklist p{font-size:.88rem;color:var(--ink2);margin:2px 0 0}
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{padding:36px 0 30px;color:var(--muted);font-size:.87rem}
+.callout{border:1px solid var(--line);background:var(--bg2);border-radius:var(--radius);padding:18px}
+.callout b{color:var(--ink)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="mark">KP</span><span>KP Design Lab</span></div>
+    <nav class="nav" aria-label="Board sections">
+      <a href="#start">Start here</a>
+      <a href="#crm">CRM map</a>
+      <a href="#team">Your AI team</a>
+      <a href="#approval">Approval Desk</a>
+      <a href="#kb">Knowledge Base</a>
+      <a href="#rhythm">Your rhythm</a>
+      <a href="#launch">Open items</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark mode">🌙 Dark mode</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="label">Kaira's playbook &amp; admin board</div>
+        <h1>Your whole operation,<br><em>on one board.</em></h1>
+        <p class="lede">Kaira — this is your map. What every tool does, where it lives in your CRM, what runs on its own, and what never moves without your sign-off. Open this link tomorrow morning and you'll know exactly what to do. No starting from scratch.</p>
+        <div class="pills">
+          <span class="pill"><span class="dot ok"></span> Website — built</span>
+          <span class="pill"><span class="dot ok"></span> KAI AI voice — trained</span>
+          <span class="pill"><span class="dot ok"></span> Noa chat — trained</span>
+          <span class="pill"><span class="dot wait"></span> A few setup taps left — see Open Items</span>
+        </div>
+        <p class="small" style="margin-top:14px">This same page is built to sit inside your CRM as an admin panel (Custom Menu → iframe), so you see it on your phone <em>and</em> when you're logged in as admin. Light mode is the default, the way you asked.</p>
+      </div>
+      <aside class="panel" aria-label="System status">
+        <h3>System status — straight version</h3>
+        <div class="status-row"><div><b>KAI AI (voice)</b><div class="small">Trained on your site, books both calls, 24/7</div></div><span class="tag ok">Ready</span></div>
+        <div class="status-row"><div><b>Noa (website chat)</b><div class="small">Conversation AI connected, same knowledge base</div></div><span class="tag ok">Ready</span></div>
+        <div class="status-row"><div><b>Knowledge Base</b><div class="small">Home · Services · About · How It Works — trained</div></div><span class="tag ok">Live</span></div>
+        <div class="status-row"><div><b>Phone number for KAI AI</b><div class="small">Agent is armed — waiting on number setup</div></div><span class="tag wait">Pending</span></div>
+        <div class="status-row"><div><b>Chat widget install code</b><div class="small">Unlocks when the agency website URL field is filled</div></div><span class="tag wait">Pending</span></div>
+        <div class="status-row"><div><b>Community name</b><div class="small">“KP Design Labs” → “KP Design Lab” — the Communities module in HighLevel is erroring on load right now</div></div><span class="tag block">Blocked</span></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- START HERE -->
+  <section id="start">
+    <div class="sec-head">
+      <div class="label">Start here</div>
+      <h2>Tomorrow morning, in order</h2>
+      <p>Five moves. About 30 minutes total. Everything else on this board explains the <em>why</em> behind them.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><b>Feed your ChatGPT the questions</b><p>Go to the Knowledge Base section below. Copy the master prompt into the ChatGPT you've already trained — it knows your voice and your work. Let it draft your answers.</p></div>
+      <div class="step"><div class="step-num">2</div><b>Answer what you can</b><p>Review its drafts, fix anything that doesn't sound like you, skip what you don't know yet. Your answers become the truth Noa and KAI AI speak from.</p></div>
+      <div class="step"><div class="step-num">3</div><b>Check your Approval Desk</b><p>Open the queue below to see how sign-off works. Nothing public — no post, email, or page — goes out without your yes. That's the rule for every agent.</p></div>
+      <div class="step"><div class="step-num">4</div><b>Open Lead Connector</b><p>That's your CRM in your pocket. Every new chat, call, and booking lands there. Reply from the app and it logs itself in the CRM automatically.</p></div>
+      <div class="step"><div class="step-num">5</div><b>Ask Ask AI anything</b><p>Stuck on where something is? Ask AI inside HighLevel answers from your account. “Where are my workflows?” “Show me this week's bookings.” Start there before you dig.</p></div>
+    </div>
+  </section>
+
+  <!-- PROOF STRIP -->
+  <section>
+    <div class="callout">
+      <b>Your proof — the numbers your agents are allowed to use, and nothing beyond them:</b>
+      <p style="margin-top:6px">Wix Partner <b>Legend</b> · Fiverr <b>4.9★ across 600 reviews</b> · Wix website gig <b>5.0★ across 80 reviews</b> · Google <b>5.0★ across 12 reviews</b> · Published packages from <b>$195</b> (Fiverr Starter) · Wix builds from <b>$1,000</b>, advanced builds <b>$2,500</b>. If a number isn't on this list, Noa and KAI AI don't say it. They take a message instead.</p>
+    </div>
+  </section>
+
+  <!-- CRM MAP -->
+  <section id="crm">
+    <div class="sec-head">
+      <div class="label">The CRM map</div>
+      <h2>What does what — and where it lives</h2>
+      <p>Everything below is inside your HighLevel sub-account. Search or tap a filter to find a piece fast.</p>
+    </div>
+    <div class="toolbar">
+      <input class="search" id="crmSearch" type="search" placeholder="Search the map — try “book”, “chat”, “post”, “pay”…" aria-label="Search CRM map">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="client" aria-pressed="false">Client-facing</button>
+      <button class="chip" type="button" data-filter="back" aria-pressed="false">Back office</button>
+      <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI</button>
+    </div>
+    <div class="grid3" id="crmGrid">
+      <article class="card" data-cat="client ai" data-text="conversations inbox chat sms email noa lead connector replies">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Conversations</h3><p>Every message in one inbox — website chat, texts, email, social DMs. Noa answers first; you see the full thread.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Conversations</dd><dt>You control</dt><dd>Jump in any time — the human reply always wins</dd><dt>Runs alone</dt><dd>Noa's first responses + logging</dd></dl>
+      </article>
+      <article class="card" data-cat="client" data-text="calendars booking website review call project inquiry call appointments schedule">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Calendars — your two calls</h3><p><b>Website Review Call</b> (30 min) is the front door for new leads. <b>Project Inquiry Call</b> (45 min) is for ready-to-build clients.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Calendars</dd><dt>You control</dt><dd>Your availability, buffers, reminders</dd><dt>Runs alone</dt><dd>Booking, confirmations, reminder texts</dd></dl>
+      </article>
+      <article class="card" data-cat="back" data-text="contacts crm people leads clients notes tags history">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Contacts</h3><p>Every lead and client, with their full history — messages, calls, bookings, notes — on one timeline.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Contacts</dd><dt>You control</dt><dd>Tags, notes, who's a VIP</dd><dt>Runs alone</dt><dd>Auto-created from every chat, form &amp; call</dd></dl>
+      </article>
+      <article class="card" data-cat="back" data-text="opportunities pipeline stages deals sales board move cards">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h4v18H3zM10.5 3h4v12h-4zM18 3h3v7h-3z"/></svg></div>
+        <h3>Opportunities (Pipeline)</h3><p>Your sales board. A card per prospect, moving stage to stage: New Lead → Review Booked → Proposal → Won.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Opportunities</dd><dt>You control</dt><dd>Moving a card = telling the system what happens next</dd><dt>Runs alone</dt><dd>Follow-up tasks when a card sits too long</dd></dl>
+      </article>
+      <article class="card" data-cat="back" data-text="workflows automation follow up sequences email sms nurture reminders">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h7a3 3 0 0 1 3 3v3M16 18H9a3 3 0 0 1-3-3v-3"/></svg></div>
+        <h3>Workflows</h3><p>The invisible follow-up: confirmation emails, no-show rescue, review requests, the makeover delivery sequence. Built once, runs forever.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Automation → Workflows</dd><dt>You control</dt><dd>On/off per workflow. Nothing sends that you haven't approved the words for</dd><dt>Runs alone</dt><dd>All sending, timing, and task creation</dd></dl>
+      </article>
+      <article class="card" data-cat="client" data-text="sites website funnel pages kairapatrick editor wix">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Sites</h3><p>Your website and funnels. Your public site stays your design — this is where landing pages, the review funnel, and this board's iframe live.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Sites</dd><dt>You control</dt><dd>Every word and image that goes public</dd><dt>Runs alone</dt><dd>Forms feeding Contacts + Conversations</dd></dl>
+      </article>
+      <article class="card" data-cat="client ai" data-text="social planner creator studio posts content schedule reels drafts approve">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></svg></div>
+        <h3>Social Planner + Creator Studio</h3><p>Where content gets made and scheduled. Your Creator Studio agent drafts posts and reels here — they sit as <b>drafts</b> until you approve.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Marketing → Social Planner</dd><dt>You control</dt><dd>Approve, edit, or kill every draft</dd><dt>Runs alone</dt><dd>Drafting, scheduling approved posts, reply drafts</dd></dl>
+      </article>
+      <article class="card" data-cat="ai" data-text="ai agents employee ai conversation ai voice ai kai ai noa ask ai managed agents">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></div>
+        <h3>AI Agents</h3><p>Your managed agents live here — Noa, KAI AI, and the stock team (next section). Each one shows its job, its training, and its limits.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → AI Agents</dd><dt>You control</dt><dd>Training answers, tone, what each agent may do solo</dd><dt>Runs alone</dt><dd>Only what's listed per agent below</dd></dl>
+      </article>
+      <article class="card" data-cat="back client" data-text="reputation reviews google fiverr requests stars makeover">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h3>Reputation</h3><p>Your Google reviews in one place, plus the review-request sends. This powers the favor-for-a-favor engine: <b>Google review → free website makeover</b>.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Reputation</dd><dt>You control</dt><dd>Replies to reviews, who gets the makeover offer</dd><dt>Runs alone</dt><dd>Review requests after a project wraps</dd></dl>
+      </article>
+      <article class="card" data-cat="back" data-text="payments invoices proposals contracts stripe checkout">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
+        <h3>Payments</h3><p>Invoices, proposals, and checkout. A client approves a proposal here and the pipeline card moves itself.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Payments</dd><dt>You control</dt><dd>Prices, terms, when an invoice goes out</dd><dt>Runs alone</dt><dd>Receipts, payment reminders, records</dd></dl>
+      </article>
+      <article class="card" data-cat="client back" data-text="communities labs kp design lab members course diy do it with you">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3>Communities — the Lab</h3><p>Your “Do It With You” tier lives here: members learn the process inside <b>KP Design Lab</b>. (Rename from the plural is queued — the module is erroring in HighLevel right now; see Open Items.)</p>
+        <dl class="kv"><dt>Find it</dt><dd>Left menu → Memberships / Communities</dd><dt>You control</dt><dd>Posts, lessons, who gets in</dd><dt>Runs alone</dt><dd>Member onboarding messages</dd></dl>
+      </article>
+      <article class="card" data-cat="ai back" data-text="ask ai help assistant search account questions how do i">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M9.5 9a2.5 2.5 0 1 1 3.4 2.33c-.7.27-.9.7-.9 1.42"/></svg></div>
+        <h3>Ask AI</h3><p>Your in-CRM guide. Ask it where anything is or how anything works, in plain words, before you go hunting through menus.</p>
+        <dl class="kv"><dt>Find it</dt><dd>Ask AI button inside HighLevel</dd><dt>You control</dt><dd>The questions — it only advises</dd><dt>Runs alone</dt><dd>Nothing. It answers; you decide</dd></dl>
+      </article>
+    </div>
+    <p class="small" id="crmEmpty" style="display:none">Nothing matches that search — try a shorter word.</p>
+  </section>
+
+  <!-- AI TEAM -->
+  <section id="team">
+    <div class="sec-head">
+      <div class="label">Your AI team</div>
+      <h2>Trained, on point, and under your sign-off</h2>
+      <p>Every agent below was created as a stock managed agent and then trained on <b>your</b> Knowledge Base — your site, your prices, your process. The shared rule: <b>drafts are free, publishing needs you.</b></p>
+    </div>
+    <div class="grid2">
+      <article class="card">
+        <span class="tag ok">Live &amp; trained</span>
+        <h3 style="margin-top:10px">Noa — Website Chat (Conversation AI)</h3>
+        <p>The chat in the bottom-right of your website. Agent name in the CRM: <b>KP Design Lab Assistant</b>, widget name: <b>KP Design Lab Chat</b>.</p>
+        <ul>
+          <li><b>Scripted paths first:</b> the guided questions walk new visitors to the Website Review Call and existing clients to help — those flows are finished and locked.</li>
+          <li><b>Off-script safety net:</b> if someone types freely, Noa answers from the Knowledge Base only and steers back to booking. No invented prices, dates, or results.</li>
+          <li><b>Existing clients:</b> takes a detailed message and promises a same-business-day callback — never guesses at project status.</li>
+          <li><b>Books:</b> both calendars, right inside the chat.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag ok">Trained — needs a number</span>
+        <h3 style="margin-top:10px">KAI AI — Voice AI (your cloned voice)</h3>
+        <p>Answers your business line in your voice, 24/7. Your voice clone itself was left untouched — only the training and settings were built.</p>
+        <ul>
+          <li><b>Greeting:</b> “Thanks for calling KP Design Lab, this is Kaira's assistant — how can I help you today?”</li>
+          <li><b>Trained on:</b> all four Knowledge Base pages — home, services, about, how-it-works.</li>
+          <li><b>Can book:</b> Website Review Call + Project Inquiry Call, live on the agent.</li>
+          <li><b>One missing piece:</b> a phone number attached to the agent. The moment it's added, KAI AI answers calls directly.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag info">Stock agent — trained on your KB</span>
+        <h3 style="margin-top:10px">Creator Studio Agent</h3>
+        <p>Runs your content engine: turns your ideas, photos, and project reveals into posts, reels, and captions inside Social Planner.</p>
+        <ul><li>Drafts before/after “house-flip” reveals of client sites</li><li>Everything lands as a <b>draft</b> in your Approval Desk</li><li>Never posts, never replies publicly without your yes</li></ul>
+      </article>
+      <article class="card">
+        <span class="tag info">Stock agent — trained on your KB</span>
+        <h3 style="margin-top:10px">Lead Generator Agent</h3>
+        <p>Finds the next clients while you design: mid-tier local businesses with no website or an outdated one, no chat, no booking, thin reviews.</p>
+        <ul><li>Builds prospect lists with what's missing on each business</li><li>Drafts voice-first outreach offering a free Website Review</li><li>Spec previews are gated — built only for qualified prospects, sent only with your approval</li></ul>
+      </article>
+      <article class="card">
+        <span class="tag info">Stock agent — trained on your KB</span>
+        <h3 style="margin-top:10px">Meeting Agent</h3>
+        <p>Your call companion: prepares a one-page brief before each Review/Inquiry call (who they are, what they have, what's missing) and drafts the follow-up after.</p>
+        <ul><li>Pre-call brief lands in the contact's timeline</li><li>Post-call summary + next-step task, drafted for your check</li><li>Nothing is sent to the client until you approve it</li></ul>
+      </article>
+      <article class="card">
+        <span class="tag info">Stock agent — trained on your KB</span>
+        <h3 style="margin-top:10px">Ops &amp; Notes Coordinator</h3>
+        <p>The one who keeps the board honest: updates CRM notes after every call and chat, chases open tasks, and flags anything sitting still.</p>
+        <ul><li>Note format on every contact: what they're doing this week, whether they're running ads, the next step</li><li>Daily sweep: stalled pipeline cards get a task, not silence</li><li>It organizes — it never contacts a client on its own</li></ul>
+      </article>
+    </div>
+
+    <div class="control" style="margin-top:16px" role="group" aria-label="What you control versus what runs automatically">
+      <div class="you"><h3>✋ You control — always</h3><ul><li>Anything public: posts, emails, pages, prices</li><li>Approving or editing every draft</li><li>Your calendar availability</li><li>Each agent's training answers &amp; limits</li><li>Who gets the free makeover offer</li></ul></div>
+      <div class="auto"><h3>⚙️ Runs without you</h3><ul><li>First replies in chat &amp; on calls (from the KB only)</li><li>Booking, confirmations, reminders</li><li>Logging every conversation to the contact</li><li>Drafting — content, follow-ups, notes, briefs</li><li>Review requests after a project wraps</li></ul></div>
+    </div>
+  </section>
+
+  <!-- APPROVAL DESK -->
+  <section id="approval">
+    <div class="sec-head">
+      <div class="label">Approval Desk</div>
+      <h2>Hands-free, not out of your hands</h2>
+      <p>This is the heart of the whole system. Agents do the work; you give the final say. Here's exactly how a draft moves — and a working preview of your queue so you can feel it before it's full.</p>
+    </div>
+    <div class="flow" aria-label="Approval flow">
+      <span>Agent drafts it</span><i>→</i><span>Lands in your queue</span><i>→</i><span>You approve / edit / kill it</span><i>→</i><span>Only then it goes out</span><i>→</i><span>Result logged to the contact</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statWaiting">4</b><span>Waiting on you</span></div>
+      <div class="stat"><b id="statApproved">0</b><span>Approved this session</span></div>
+      <div class="stat"><b id="statChanges">0</b><span>Sent back for changes</span></div>
+      <div class="stat"><b>0</b><span>Sent without approval — ever</span></div>
+    </div>
+    <div class="queue" id="queue">
+      <div class="qitem"><div class="grow"><b>Instagram draft — Swan Properties before/after reveal</b><p>Creator Studio Agent · Carousel + caption in Social Planner, scheduled slot held, not posted.</p></div><div class="qactions"><button class="btn primary" type="button" data-act="approve">Approve</button><button class="btn" type="button" data-act="changes">Request changes</button></div></div>
+      <div class="qitem"><div class="grow"><b>Follow-up email — past Fiverr client check-in + makeover offer</b><p>Lead Generator Agent · Soft check-in, shows their refreshed homepage, asks only for a Google review if they love it.</p></div><div class="qactions"><button class="btn primary" type="button" data-act="approve">Approve</button><button class="btn" type="button" data-act="changes">Request changes</button></div></div>
+      <div class="qitem"><div class="grow"><b>Pre-call brief — tomorrow's Website Review Call</b><p>Meeting Agent · Prospect snapshot, what's missing on their current site, three questions to open with.</p></div><div class="qactions"><button class="btn primary" type="button" data-act="approve">Approve</button><button class="btn" type="button" data-act="changes">Request changes</button></div></div>
+      <div class="qitem"><div class="grow"><b>Google review reply — latest 5-star review</b><p>Ops Coordinator · Thank-you reply drafted in Reputation, in your voice, ready to post.</p></div><div class="qactions"><button class="btn primary" type="button" data-act="approve">Approve</button><button class="btn" type="button" data-act="changes">Request changes</button></div></div>
+    </div>
+    <p class="small" style="margin-top:10px">Preview queue — these four show the <em>types</em> of drafts that will wait for you in Social Planner, Workflows, and Reputation. Tapping Approve here just practices the motion; your real queue lives in the CRM, and this page doesn't send anything.</p>
+  </section>
+
+  <!-- KNOWLEDGE BASE -->
+  <section id="kb">
+    <div class="sec-head">
+      <div class="label">Knowledge Base intake</div>
+      <h2>Your ChatGPT already knows you. Use it.</h2>
+      <p>You've done a lot of work in your ChatGPT — don't redo it here. Feed it these questions, let it draft from everything it knows about you, then you answer what you can and correct what you can't. Those answers train Noa, KAI AI, and every agent above.</p>
+    </div>
+    <div class="master">
+      <h3>Step 1 — paste this into your ChatGPT first</h3>
+      <pre id="masterPrompt">You know my business, KP Design Lab, and my voice. I'm building the Knowledge Base that trains my website chat assistant (Noa) and my voice AI (KAI AI). I'll paste you groups of questions. For each one, draft my answer in my voice, using only what you actually know about me and my work. If you don't know something, write "KAIRA TO CONFIRM" instead of guessing — my AI is never allowed to invent prices, timelines, or results. Keep each answer short enough to be spoken on a phone call.</pre>
+      <button class="copy-btn" type="button" data-copy="masterPrompt">Copy the master prompt</button>
+    </div>
+    <p style="margin-top:16px"><b>Step 2 — work the groups below.</b> Copy a question, paste it after the master prompt, review the draft. <b>Step 3 — bring the finished answers back</b> and they get loaded into the Knowledge Base your whole team trains on.</p>
+    <div class="toolbar" style="margin-top:14px">
+      <button class="chip" type="button" data-kbfilter="all" aria-pressed="true">All groups</button>
+      <button class="chip" type="button" data-kbfilter="voice" aria-pressed="false">Voice &amp; story</button>
+      <button class="chip" type="button" data-kbfilter="services" aria-pressed="false">Services &amp; prices</button>
+      <button class="chip" type="button" data-kbfilter="process" aria-pressed="false">Process</button>
+      <button class="chip" type="button" data-kbfilter="rules" aria-pressed="false">Rules for the AI</button>
+    </div>
+    <div class="grid2" id="kbGrid">
+      <div class="kb-item" data-kb="voice"><div class="grow"><b>1 · How do you introduce KP Design Lab in one sentence?</b><p>The exact line Noa and KAI AI will open with when someone asks “so what do you do?”</p></div><button class="copy-btn" type="button" data-q="How do you introduce KP Design Lab in one sentence?">Copy</button></div>
+      <div class="kb-item" data-kb="voice"><div class="grow"><b>2 · Who is your ideal client — and who is not?</b><p>Your niches today: consultants, therapists/counselors, real estate, speakers &amp; coaches, solo operators first. Confirm or correct.</p></div><button class="copy-btn" type="button" data-q="Who is your ideal client for KP Design Lab — and who is not a fit?">Copy</button></div>
+      <div class="kb-item" data-kb="voice"><div class="grow"><b>3 · What's your story — how did 600 Fiverr reviews happen?</b><p>The honest version. This becomes the About answer and the story behind the Lab community.</p></div><button class="copy-btn" type="button" data-q="What is your story — how did you build KP Design Lab to 600 Fiverr reviews and Wix Partner Legend?">Copy</button></div>
+      <div class="kb-item" data-kb="voice"><div class="grow"><b>4 · Which client results can the AI actually name?</b><p>Only real, provable ones — like Safe Haven and Swan Properties' repeat projects. Anything not listed here, the AI stays silent on.</p></div><button class="copy-btn" type="button" data-q="Which specific client projects and results can my AI name publicly as proof? List only ones I can back up.">Copy</button></div>
+      <div class="kb-item" data-kb="services"><div class="grow"><b>5 · Confirm the price ladder, word for word</b><p>Published today: $195 Starter / $595 Standard / $1,095 Premium on Fiverr; Wix builds from $1,000, advanced $2,500. The AI quotes only what you confirm here.</p></div><button class="copy-btn" type="button" data-q="Confirm the exact KP Design Lab price ladder my AI is allowed to quote, word for word.">Copy</button></div>
+      <div class="kb-item" data-kb="services"><div class="grow"><b>6 · What exactly is a Website Review?</b><p>What they get, how long it takes, what it costs (or doesn't), and what happens after — this is your front-door offer.</p></div><button class="copy-btn" type="button" data-q="What exactly is the KP Design Lab Website Review — what does the client get, and what happens after?">Copy</button></div>
+      <div class="kb-item" data-kb="services"><div class="grow"><b>7 · What does “Booked &amp; Automated” include?</b><p>The system offer beyond design: booking, follow-up, chat, voice. Where does design end and the system begin?</p></div><button class="copy-btn" type="button" data-q="What does the Booked and Automated system include beyond the website design itself?">Copy</button></div>
+      <div class="kb-item" data-kb="services"><div class="grow"><b>8 · The three ways to work with you</b><p>Do It Yourself · Do It With You (the Lab) · Done For You. What does each tier include, in your words?</p></div><button class="copy-btn" type="button" data-q="Explain my three tiers — Do It Yourself, Do It With You in the Lab, and Done For You — what does each include?">Copy</button></div>
+      <div class="kb-item" data-kb="process"><div class="grow"><b>9 · Your process, step by step</b><p>From first call to launch: what happens, what you need from the client, how long each stage really takes.</p></div><button class="copy-btn" type="button" data-q="Walk through my website project process step by step, from first call to launch, with real timelines.">Copy</button></div>
+      <div class="kb-item" data-kb="process"><div class="grow"><b>10 · Revisions, timelines &amp; boundaries</b><p>Unlimited revisions is on your Fiverr gig — what does that mean in practice, and what are your working hours and response times?</p></div><button class="copy-btn" type="button" data-q="What are my rules on revisions, timelines, working hours, and response times that my AI should tell clients?">Copy</button></div>
+      <div class="kb-item" data-kb="process"><div class="grow"><b>11 · What should an existing client hear?</b><p>Project updates, support requests, “can you change this one thing” — the exact path and promise (today: a message taken, same-business-day callback).</p></div><button class="copy-btn" type="button" data-q="What should my AI say to existing clients asking about their project or support?">Copy</button></div>
+      <div class="kb-item" data-kb="rules"><div class="grow"><b>12 · Noa's greeting &amp; chat rules</b><p>How should the website chat open, how pushy should booking be, and when must it hand off to you instead of answering?</p></div><button class="copy-btn" type="button" data-q="Write the rules for my website chat assistant Noa: greeting, booking style, and when to hand off to me.">Copy</button></div>
+      <div class="kb-item" data-kb="rules"><div class="grow"><b>13 · KAI AI's phone rules</b><p>Same questions for voice: greeting is set — what are the never-say lines, and when does KAI AI take a message instead of booking?</p></div><button class="copy-btn" type="button" data-q="Write the rules for my voice AI KAI AI: what it can book, what it must never say, and when to take a message.">Copy</button></div>
+      <div class="kb-item" data-kb="rules"><div class="grow"><b>14 · The makeover offer — exact scope</b><p>Google review → free website makeover. What does the free makeover include, what does it not include, and who are your first 10 reviewers?</p></div><button class="copy-btn" type="button" data-q="Define the free website makeover offer exactly: what is included, what is not, and the limits.">Copy</button></div>
+    </div>
+  </section>
+
+  <!-- CHAT WIDGET PLAYBOOK -->
+  <section>
+    <div class="sec-head">
+      <div class="label">Chat widget playbook</div>
+      <h2>How Noa handles a real visitor</h2>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>1 · Guided first</h3><p>The finished question paths do the heavy lifting: <em>New here?</em> → what they do → what they need → Website Review Call. <em>Already a client?</em> → what they need help with → message taken, callback promised.</p></div>
+      <div class="card"><h3>2 · Free-typed? Still safe</h3><p>A real Conversation AI sits behind the script. Off-script questions get answered <b>only</b> from your Knowledge Base — and every answer bends back toward the booking. If the KB doesn't cover it, Noa says so and takes a message. It never improvises.</p></div>
+      <div class="card"><h3>3 · You see everything</h3><p>Every chat lands in Conversations and in Lead Connector on your phone, logged to the contact, with the pipeline card created. Jump in live any time — your reply overrides Noa instantly.</p></div>
+    </div>
+  </section>
+
+  <!-- RHYTHM -->
+  <section id="rhythm">
+    <div class="sec-head">
+      <div class="label">Your rhythm</div>
+      <h2>What your week looks like now</h2>
+      <p>The point of all of this is your time back. Here's the whole operating loop — notice how short your part is.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Daily — ~10 minutes</h3><ul><li>Open Lead Connector: scan new chats &amp; bookings</li><li>Clear the Approval Desk queue</li><li>Read the Meeting Agent's brief before any call</li></ul></div>
+      <div class="card"><h3>Weekly — ~30 minutes</h3><ul><li>Approve the week's Creator Studio drafts in one sitting</li><li>Glance at the pipeline: anything stalled, the Ops agent already flagged it</li><li>Answer any new Knowledge Base questions that came from real chats</li></ul></div>
+      <div class="card"><h3>Monthly — one sitting</h3><ul><li>Reviews check: Google count climbing toward 30 five-stars</li><li>Pick the next before/after reveals from finished projects</li><li>One Lab session for the Do-It-With-You members</li></ul></div>
+    </div>
+    <div class="callout" style="margin-top:14px"><b>Your four tools, one line each:</b>
+      <p style="margin-top:6px"><b>ChatGPT</b> — your thinking partner; it drafts your Knowledge Base answers in your voice. &nbsp;·&nbsp; <b>Ask AI</b> — your guide inside the CRM; ask it where anything is. &nbsp;·&nbsp; <b>Lead Connector app</b> — your CRM in your pocket; every lead, chat, and booking. &nbsp;·&nbsp; <b>This board</b> — your map; if you forget what does what, it's here, and it's also inside your CRM as your admin panel.</p>
+    </div>
+  </section>
+
+  <!-- OPEN ITEMS -->
+  <section id="launch">
+    <div class="sec-head">
+      <div class="label">Open items</div>
+      <h2>What's left — and whose tap it is</h2>
+      <p>No homework hidden in fine print. Each item names the owner.</p>
+    </div>
+    <ul class="checklist">
+      <li><span class="num">✓</span><div class="grow"><b>Website built</b><p>Modeled on your current site, light theme first with a dark toggle, your real reviews, Noa in the corner, both calls bookable.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>KAI AI trained + booking live</b><p>Knowledge Base attached, your greeting set, both calendars bookable by voice.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Chat widget + Conversation AI connected</b><p>“KP Design Lab Chat” with the KP Design Lab Assistant behind it — trained, scripted paths plus off-script KB answers.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">1</span><div class="grow"><b>Attach a phone number to KAI AI</b><p>Owner: SV's number setup. The agent is armed and set to answer directly, 24/7 — it goes live the moment a number lands.</p></div><span class="tag wait">SV tap</span></li>
+      <li><span class="num">2</span><div class="grow"><b>Fill the agency website URL → unlock widget code</b><p>Owner: SV, in LIV8 agency settings. One field; then “Get code” unlocks and the widget snippet drops into the site footer.</p></div><span class="tag wait">SV tap</span></li>
+      <li><span class="num">3</span><div class="grow"><b>Rename your Google profile to KP Design Lab</b><p>Owner: Kaira, in her Google account. Your profile exists as “Kaira Patrick” — 5.0★, 12 reviews — the rename carries them to the brand name. While you're there: add the Wesley Chapel / Tampa Bay service area and hours, and fix the map pin.</p></div><span class="tag wait">Your tap</span></li>
+      <li><span class="num">4</span><div class="grow"><b>Community rename: “KP Design Labs” → “KP Design Lab”</b><p>The Communities module in HighLevel is throwing “Couldn't load Communities” on every attempt, in two browsers. It's a HighLevel fault, not a setting. The rename is one field the moment the module loads — retry, then a support ticket with the error documented if it keeps failing.</p></div><span class="tag block">Blocked</span></li>
+      <li><span class="num">5</span><div class="grow"><b>Answer the Knowledge Base questions above</b><p>Owner: Kaira, with her ChatGPT drafting. This is the one real homework item — it's also the thing that makes every agent sharper.</p></div><span class="tag wait">Your move</span></li>
+      <li><span class="num">6</span><div class="grow"><b>Put this board inside the CRM</b><p>Add this page's URL as a Custom Menu iframe link in your sub-account. Then it's your admin home screen on desktop, and the same link works on your phone.</p></div><span class="tag info">Setup</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    KP Design Lab — Kaira's Playbook &amp; Admin Board · Your agents draft. You decide. Nothing public without your yes.
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // Theme — light first, per Kaira's ask. Toggle is session-only.
+  var btn=document.getElementById('themeBtn'), html=document.documentElement;
+  btn.addEventListener('click',function(){
+    var dark=html.getAttribute('data-theme')!=='dark';
+    html.setAttribute('data-theme',dark?'dark':'light');
+    btn.textContent=dark?'☀️ Light mode':'🌙 Dark mode';
+  });
+
+  // Toast
+  var toast=document.getElementById('toast'), toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg; toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2400);
+  }
+
+  // Copy helpers — clipboard with an in-page toast fallback
+  function copyText(text,okMsg){
+    function done(){showToast(okMsg);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy'); done();}
+      catch(e){showToast('Copy blocked here — long-press the text to copy it.');}
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-copy'));
+      if(el) copyText(el.textContent.trim(),'Master prompt copied — paste it into your ChatGPT.');
+    });
+  });
+  document.querySelectorAll('[data-q]').forEach(function(b){
+    b.addEventListener('click',function(){
+      copyText(b.getAttribute('data-q'),'Question copied — paste it into your ChatGPT.');
+    });
+  });
+
+  // CRM map search + filter
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#crmGrid .card'));
+  var search=document.getElementById('crmSearch');
+  var emptyMsg=document.getElementById('crmEmpty');
+  var activeFilter='all';
+  function applyCrm(){
+    var q=(search.value||'').toLowerCase().trim();
+    var visible=0;
+    cards.forEach(function(c){
+      var catOk=activeFilter==='all'||c.getAttribute('data-cat').indexOf(activeFilter)>-1;
+      var text=(c.textContent+' '+(c.getAttribute('data-text')||'')).toLowerCase();
+      var qOk=!q||text.indexOf(q)>-1;
+      var show=catOk&&qOk;
+      c.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    emptyMsg.style.display=visible?'none':'block';
+  }
+  search.addEventListener('input',applyCrm);
+  document.querySelectorAll('[data-filter]').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      activeFilter=ch.getAttribute('data-filter');
+      applyCrm();
+    });
+  });
+
+  // KB group filter
+  var kbItems=Array.prototype.slice.call(document.querySelectorAll('#kbGrid .kb-item'));
+  document.querySelectorAll('[data-kbfilter]').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      document.querySelectorAll('[data-kbfilter]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      var f=ch.getAttribute('data-kbfilter');
+      kbItems.forEach(function(it){
+        it.classList.toggle('hidden',f!=='all'&&it.getAttribute('data-kb')!==f);
+      });
+    });
+  });
+
+  // Approval Desk preview — in-session only, sends nothing
+  var waiting=4, approved=0, changes=0;
+  var sW=document.getElementById('statWaiting'), sA=document.getElementById('statApproved'), sC=document.getElementById('statChanges');
+  document.querySelectorAll('#queue .qitem').forEach(function(item){
+    item.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(item.classList.contains('done'))return;
+        item.classList.add('done');
+        item.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+        waiting--;
+        if(b.getAttribute('data-act')==='approve'){approved++; showToast('Approved in this preview — in the CRM, this is the tap that sends it.');}
+        else {changes++; showToast('Sent back in this preview — in the CRM, the agent redrafts it for you.');}
+        sW.textContent=waiting; sA.textContent=approved; sC.textContent=changes;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
