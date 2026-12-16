@@ -151,11 +151,14 @@ section{padding:34px 0 6px}
 @media(max-width:700px){.control{grid-template-columns:1fr}}
 /* Checklist styled list (not checkboxes) */
 .checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.checklist li{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;align-items:flex-start}
+.checklist li{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;align-items:flex-start;flex-wrap:wrap;min-width:0}
 .num{width:30px;height:30px;border-radius:9px;background:var(--bg3);display:grid;place-items:center;font-weight:800;font-size:.88rem;flex:none}
-.checklist .grow{flex:1}
-.checklist b{font-size:.96rem}
-.checklist p{font-size:.88rem;color:var(--ink2);margin:2px 0 0}
+.checklist .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.checklist b{font-size:.96rem;overflow-wrap:anywhere}
+.checklist p{font-size:.88rem;color:var(--ink2);margin:2px 0 0;overflow-wrap:anywhere}
+.status-row>div{min-width:0}
+.status-row .small{overflow-wrap:anywhere}
+.tag{max-width:100%}
 /* Toast */
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -175,6 +178,7 @@ footer{padding:36px 0 30px;color:var(--muted);font-size:.87rem}
       <a href="#start">Start here</a>
       <a href="#crm">CRM map</a>
       <a href="#team">Your AI team</a>
+      <a href="#humanteam">Your Team</a>
       <a href="#approval">Approval Desk</a>
       <a href="#kb">Knowledge Base</a>
       <a href="#rhythm">Your rhythm</a>
@@ -203,12 +207,12 @@ footer{padding:36px 0 30px;color:var(--muted);font-size:.87rem}
       </div>
       <aside class="panel" aria-label="System status">
         <h3>System status — straight version</h3>
-        <div class="status-row"><div><b>KAI AI (voice)</b><div class="small">Trained on your site, books both calls, 24/7</div></div><span class="tag ok">Ready</span></div>
-        <div class="status-row"><div><b>Noa (website chat)</b><div class="small">Conversation AI connected, same knowledge base</div></div><span class="tag ok">Ready</span></div>
+        <div class="status-row"><div><b>KAI AI (voice)</b><div class="small">Trained, greeting set, books both calendars, answer directly 24/7</div></div><span class="tag ok">Ready</span></div>
+        <div class="status-row"><div><b>Noa (website chat)</b><div class="small">All-in-One widget is primary — Live / SMS / Email / Voice on, rewritten natural &amp; tested live</div></div><span class="tag ok">Ready</span></div>
         <div class="status-row"><div><b>Knowledge Base</b><div class="small">Home · Services · About · How It Works — trained</div></div><span class="tag ok">Live</span></div>
-        <div class="status-row"><div><b>Phone number for KAI AI</b><div class="small">Agent is armed — waiting on number setup</div></div><span class="tag wait">Pending</span></div>
-        <div class="status-row"><div><b>Chat widget install code</b><div class="small">Unlocks when the agency website URL field is filled</div></div><span class="tag wait">Pending</span></div>
-        <div class="status-row"><div><b>Community name</b><div class="small">“KP Design Labs” → “KP Design Lab” — the Communities module in HighLevel is erroring on load right now</div></div><span class="tag block">Blocked</span></div>
+        <div class="status-row"><div><b>Phone number</b><div class="small">For KAI AI — goes live when the number lands (SV)</div></div><span class="tag wait">Pending · SV</span></div>
+        <div class="status-row"><div><b>Chat widget welcome / theme save</b><div class="small">Welcome message + gold theme save blocked by blank agency URL (SV)</div></div><span class="tag wait">Pending · SV</span></div>
+        <div class="status-row"><div><b>Community name</b><div class="small">“KP Design Labs” → “KP Design Lab” — blocked on HighLevel support</div></div><span class="tag block">Blocked</span></div>
       </aside>
     </div>
   </div>
@@ -378,6 +382,92 @@ footer{padding:36px 0 30px;color:var(--muted);font-size:.87rem}
     </div>
   </section>
 
+  <!-- YOUR TEAM — HUMAN ONBOARDING -->
+  <section id="humanteam">
+    <div class="sec-head">
+      <div class="label">Your Team</div>
+      <h2>Humans alongside the AI team</h2>
+      <p>The short-form onboarding path for your first human hires. Same board, same rules — people learn the Playbook the way the agents were trained on it.</p>
+    </div>
+
+    <div class="callout">
+      <b>The Final-Say Rule — for humans too:</b>
+      <p style="margin-top:8px;font-size:1.08rem;color:var(--ink)"><b>“Your agents draft. You decide. Nothing public without your yes.”</b></p>
+      <p>That rule applies to every human team member exactly as it applies to the AI team. Drafts are free. Publishing, sending, pricing, or promising needs Kaira's sign-off first — and <b>silence is never a yes</b>.</p>
+      <p style="margin-top:8px">Every piece of work moves through the <a href="#approval"><b>Approval Desk</b></a> flow:</p>
+      <div class="flow" aria-label="Approval flow for human team members" style="margin:10px 0 4px">
+        <span>Draft</span><i>→</i><span>Kaira's queue</span><i>→</i><span>Approve / edit / kill</span><i>→</i><span>Only then it goes out</span><i>→</i><span>Logged to the contact</span>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:14px;margin-top:14px">
+
+      <article class="card">
+        <span class="tag info">Role 1 · Start here</span>
+        <h3 style="margin-top:10px">Virtual Assistant / Ops Helper</h3>
+        <p><b>Owns:</b> CRM hygiene and the daily stalled-card sweep. CRM notes in Kaira's format — what they're doing this week / running ads? / next step. Feeding the Approval Desk queue and keeping Open Items honest.</p>
+        <p><b>Learn first:</b> <a href="#start">Start here</a> (Proof strip) · <a href="#crm">CRM map</a> — all 12 cards (Conversations, Contacts, Opportunities, Workflows, Reputation &amp; the rest) · <a href="#approval">Approval Desk</a> · <a href="#team">Your AI team</a> (Ops &amp; Notes Coordinator) · <a href="#rhythm">Your rhythm</a> · <a href="#launch">Open items</a> · <a href="#kb">Knowledge Base</a> — read all 14.</p>
+        <p style="margin-top:10px"><b>First week:</b></p>
+        <ul>
+          <li><b>Day 1:</b> Learn only — Playbook + KB, no touching records.</li>
+          <li><b>Day 2:</b> Shadow-find all 12 CRM cards unaided.</li>
+          <li><b>Day 3:</b> Notes practice — 3 contacts, Kaira reviews before saving. <b>Day 4:</b> First supervised sweep.</li>
+          <li><b>Day 5:</b> Run the Daily routine under review.</li>
+        </ul>
+        <p style="margin-top:10px"><b>Never without sign-off:</b> Sending any client message · moving a deal to Won · touching Payments / prices · changing workflows, calendars, or agent settings · closing or deleting records · promising timelines.</p>
+        <p class="small" style="margin-top:8px"><b>Reviewed:</b> Via the <a href="#approval">Approval Desk</a> flow — Kaira reviews Week 1 notes and sweeps line by line, then spot-checks daily and fully in the Weekly sitting.</p>
+      </article>
+
+      <article class="card">
+        <span class="tag info">Role 2 · Design support</span>
+        <h3 style="margin-top:10px">Junior Designer</h3>
+        <p><b>Owns:</b> Build and revision support inside Kaira's scope and style. Before/after reveal assets and asset prep. Pre-Kaira design QA — mobile, CTA to the correct calendar, booking + intake tested, no unapproved claims.</p>
+        <p><b>Learn first:</b> <a href="#start">Start here</a> (Proof strip) · <a href="#kb">Knowledge Base</a> Services &amp; prices Q5–Q8 and Process Q9–Q11 · <a href="#crm">CRM map</a> (Sites, Calendars, Workflows, Social Planner + Creator Studio) · <a href="#team">Your AI team</a> (Creator Studio Agent) · <a href="#approval">Approval Desk</a> · <a href="#kb">Knowledge Base</a> Voice &amp; story Q1–Q4 · Chat Widget Playbook.</p>
+        <p style="margin-top:10px"><b>First week:</b></p>
+        <ul>
+          <li><b>Day 1:</b> Learn only + price ladder from memory.</li>
+          <li><b>Day 2:</b> Study Kaira's live site and past builds. <b>Day 3:</b> One bounded, supervised build task as a draft.</li>
+          <li><b>Day 4:</b> Full QA drill with the checklist.</li>
+          <li><b>Day 5:</b> One before/after reveal set queued as a draft.</li>
+        </ul>
+        <p style="margin-top:10px"><b>Never without sign-off:</b> Publishing or launching anything · showing WIP to a client · changing scope, pages, features, or revisions · quoting prices or dates · using any result, testimonial, or image not approved in <a href="#kb">KB Q4</a>.</p>
+        <p class="small" style="margin-top:8px"><b>Reviewed:</b> Kaira reviews every draft before any client sees it — the QA gate is the designer's own job first.</p>
+      </article>
+
+      <article class="card">
+        <span class="tag info">Role 3 · Front door</span>
+        <h3 style="margin-top:10px">Appointment Setter</h3>
+        <p><b>Owns:</b> Speed-to-lead human follow-up in Conversations. Booking the right call — <b>Website Review Call (30 min)</b> is the front door; <b>Project Inquiry Call (45 min)</b> is for qualified / ready leads only. No-show rescue, reactivation draft support, and clean logging / stage movement up to Review Booked.</p>
+        <p><b>Learn first:</b> <a href="#start">Start here</a> (Proof strip) · Chat Widget Playbook — Noa's rules are the setter's rules: KB-only, bend to booking, take a message, never improvise · <a href="#kb">Knowledge Base</a> Q6 + Q2 + Q12–Q14 (Q14 makeover offer stated exactly, never expanded) · <a href="#crm">CRM map</a> (Conversations, Calendars, Contacts, Opportunities, Workflows) · <a href="#team">Your AI team</a> (Noa, KAI AI, Lead Generator, Meeting Agent) · <a href="#approval">Approval Desk</a> · <a href="#rhythm">Your rhythm</a>.</p>
+        <p style="margin-top:10px"><b>First week:</b></p>
+        <ul>
+          <li><b>Day 1:</b> Learn only + the two-calls difference from memory.</li>
+          <li><b>Day 2:</b> Listen / map Noa and KAI AI threads. <b>Day 3:</b> Supervised first touches on warm replies — Kaira reviews every log.</li>
+          <li><b>Day 4:</b> No-show rescue with a Kaira-approved template only.</li>
+          <li><b>Day 5:</b> Full setter day + report, including every question the KB could not answer.</li>
+        </ul>
+        <p style="margin-top:10px"><b>Never without sign-off:</b> Quoting beyond the Proof strip ladder · discounts / plans · promising timelines, start dates, results, or fit · moving cards to Proposal or Won · sending any unapproved script or sequence · booking the 45-min call for cold / unqualified leads.</p>
+        <p class="small" style="margin-top:8px"><b>Reviewed:</b> Scripts approved once via <a href="#approval">Approval Desk</a> before first use, daily log review in Week 1, then show-rate and rescue results in the Weekly sitting.</p>
+      </article>
+    </div>
+
+    <h3 style="margin:22px 0 12px">Week 1 “done” — shared checklist for every role</h3>
+    <ul class="checklist">
+      <li><span class="num">✓</span><div class="grow"><b>Recite the Final-Say Rule + the 5 approval steps</b><p>Draft → Kaira's queue → approve / edit / kill → only then it goes out → logged to the contact.</p></div></li>
+      <li><span class="num">✓</span><div class="grow"><b>Recite the Proof strip without inventing</b><p>Only the numbers on the <a href="#start">Start here</a> proof strip — nothing added.</p></div></li>
+      <li><span class="num">✓</span><div class="grow"><b>Find all 12 CRM cards unaided</b><p>Every card in the <a href="#crm">CRM map</a>, found without help.</p></div></li>
+      <li><span class="num">✓</span><div class="grow"><b>Name all 6 AI teammates and their limits</b><p>Noa, KAI AI, Creator Studio Agent, Lead Generator Agent, Meeting Agent, Ops &amp; Notes Coordinator — and what each one may never do solo.</p></div></li>
+      <li><span class="num">✓</span><div class="grow"><b>State your role's Never list from memory</b><p>The never-without-sign-off list for your role, word for word in meaning.</p></div></li>
+      <li><span class="num">✓</span><div class="grow"><b>Have real work Kaira reviewed through the queue</b><p>Not practice only — real work that went through the <a href="#approval">Approval Desk</a> flow and got Kaira's yes.</p></div></li>
+    </ul>
+
+    <div class="callout" style="margin-top:14px">
+      <b>If you're unsure, stop.</b>
+      <p style="margin-top:6px">Unsure or outside the Playbook / KB → stop, take a message or flag it, and ask Kaira. Asking is always cheaper than improvising. No penalty for escalating — hard stop for guessing on prices, timelines, scope, or results.</p>
+      <p class="small" style="margin-top:8px">This is the short form. The full pack lives as the <b>Team Onboarding Pack</b> document. If this short form and the Playbook disagree, the Playbook wins.</p>
+    </div>
+  </section>
+
   <!-- APPROVAL DESK -->
   <section id="approval">
     <div class="sec-head">
@@ -479,15 +569,27 @@ footer{padding:36px 0 30px;color:var(--muted);font-size:.87rem}
       <p>No homework hidden in fine print. Each item names the owner.</p>
     </div>
     <ul class="checklist">
-      <li><span class="num">✓</span><div class="grow"><b>Website built</b><p>Modeled on your current site, light theme first with a dark toggle, your real reviews, Noa in the corner, both calls bookable.</p></div><span class="tag ok">Done</span></li>
-      <li><span class="num">✓</span><div class="grow"><b>KAI AI trained + booking live</b><p>Knowledge Base attached, your greeting set, both calendars bookable by voice.</p></div><span class="tag ok">Done</span></li>
-      <li><span class="num">✓</span><div class="grow"><b>Chat widget + Conversation AI connected</b><p>“KP Design Lab Chat” with the KP Design Lab Assistant behind it — trained, scripted paths plus off-script KB answers.</p></div><span class="tag ok">Done</span></li>
-      <li><span class="num">1</span><div class="grow"><b>Attach a phone number to KAI AI</b><p>Owner: SV's number setup. The agent is armed and set to answer directly, 24/7 — it goes live the moment a number lands.</p></div><span class="tag wait">SV tap</span></li>
-      <li><span class="num">2</span><div class="grow"><b>Fill the agency website URL → unlock widget code</b><p>Owner: SV, in LIV8 agency settings. One field; then “Get code” unlocks and the widget snippet drops into the site footer.</p></div><span class="tag wait">SV tap</span></li>
-      <li><span class="num">3</span><div class="grow"><b>Rename your Google profile to KP Design Lab</b><p>Owner: Kaira, in her Google account. Your profile exists as “Kaira Patrick” — 5.0★, 12 reviews — the rename carries them to the brand name. While you're there: add the Wesley Chapel / Tampa Bay service area and hours, and fix the map pin.</p></div><span class="tag wait">Your tap</span></li>
-      <li><span class="num">4</span><div class="grow"><b>Community rename: “KP Design Labs” → “KP Design Lab”</b><p>The Communities module in HighLevel is throwing “Couldn't load Communities” on every attempt, in two browsers. It's a HighLevel fault, not a setting. The rename is one field the moment the module loads — retry, then a support ticket with the error documented if it keeps failing.</p></div><span class="tag block">Blocked</span></li>
-      <li><span class="num">5</span><div class="grow"><b>Answer the Knowledge Base questions above</b><p>Owner: Kaira, with her ChatGPT drafting. This is the one real homework item — it's also the thing that makes every agent sharper.</p></div><span class="tag wait">Your move</span></li>
-      <li><span class="num">6</span><div class="grow"><b>Put this board inside the CRM</b><p>Add this page's URL as a Custom Menu iframe link in your sub-account. Then it's your admin home screen on desktop, and the same link works on your phone.</p></div><span class="tag info">Setup</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Live site — home.kpdesignlab.com</b><p>HighLevel site live at home.kpdesignlab.com, published Dec 16, with her real portrait in About, all four footer socials wired, the Website Review Call calendar embedded in a gold/cream gradient section, and the blog attached at home.kpdesignlab.com/blog with 3 posts still Draft waiting on Kaira to approve/publish.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Calendars fixed</b><p>New KP Bookings schedule Mon–Fri 10 AM–4 PM ET assigned to both calendars, plus 15-minute buffers on both.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Noa — All-in-One chat widget primary</b><p>All-in-One chat widget ‘KP Design Lab Chat — All-in-One’ is primary (Live/SMS/Email/Voice on), Noa rewritten natural/human and tested live.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>9 managed agents updated</b><p>All 9 updated with KP Design Lab roles and the final-say rule, all saved as Draft — none sends or publishes.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Snapshot — ‘KP Design Lab - Full System v1’</b><p>Created in the LIV8 agency (78 assets, 18 groups, includes all 9 managed agents) — not deployed.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Ask AI — ‘KP Design Lab — Operations’</b><p>Project created with full brief and 3 starter prompts; Ask AI enabled for Kaira's CRM user (letstalk@kairapatrick.com), approvals set to ask before changes.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Content pass</b><p>5 Creator Studio draft designs + 3 Social Planner drafts saved to her already-connected LinkedIn + a recurring weekly-rhythm task. Facebook/Instagram/YouTube still need Kaira's own logins.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>First workflow seeded OFF</b><p>‘New Review Booking — Follow-Up’ — placeholder confirmation email for Kaira to finish before it is published.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>This board inside the CRM</b><p>The Custom Menu Link ‘Kaira's Playbook’ in her sub-account points to the self-hosted GitHub Pages playbook URL and was verified rendering inside HighLevel.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Competitive Review — completed overnight Dec 16</b><p>Packaging gap, not price/proof; apply-list sequenced.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>Team Onboarding Pack — completed overnight Dec 16</b><p>Completed and added as the Your Team section.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">✓</span><div class="grow"><b>4 niche funnels built as drafts</b><p>Built as drafts in HighLevel — For Consultants, For Therapists, For Real Estate, For Speakers &amp; Coaches — each one step to the Website Review Call, nothing published, no domain connected.</p></div><span class="tag ok">Done</span></li>
+      <li><span class="num">1</span><div class="grow"><b>Attach a phone number to KAI AI</b><p>Owner: SV tap. Agent trained, greeting set, books both calendars, answer directly 24/7; goes live when the number lands.</p></div><span class="tag wait">SV tap</span></li>
+      <li><span class="num">2</span><div class="grow"><b>Fill the LIV8 agency website URL</b><p>Owner: SV decision/tap — pick liv8ai.com or command.liv8.co. That one blank field blocks THREE things: the widget embed ‘Get code’, saving the All-in-One widget welcome message, and saving the staged gold (#B58954) widget theme.</p></div><span class="tag wait">SV tap</span></li>
+      <li><span class="num">3</span><div class="grow"><b>Portal custom domains</b><p>Owner: SV tap at GoDaddy — add CNAME host labs and host clients, both to clientportal.ludicrous.cloud, then verify in HighLevel. Note only ONE name fits HighLevel's shared portal domain field — SV decision: labs (recommended) or clients in the field.</p></div><span class="tag wait">SV tap</span></li>
+      <li><span class="num">4</span><div class="grow"><b>Community rename ‘KP Design Labs’ → ‘KP Design Lab’</b><p>Blocked on HighLevel support. The Communities module loads now, but group settings are unreachable (clicking the group goes nowhere, no edit controls). A paste-ready support ticket (v3) is ready for SV to file.</p></div><span class="tag block">Blocked</span></li>
+      <li><span class="num">5</span><div class="grow"><b>Rename Google profile to KP Design Lab</b><p>Owner: Kaira tap, in her Google account. Existing profile is ‘Kaira Patrick’, 5.0 stars, 12 reviews — rename it, do NOT create a second profile. Also add Wesley Chapel / Tampa Bay service area and fix the map pin.</p></div><span class="tag wait">Your tap</span></li>
+      <li><span class="num">6</span><div class="grow"><b>Answer the Knowledge Base questions</b><p>Owner: Kaira move, with her ChatGPT drafting from the 48-question list. Her answers retrain Noa and KAI AI.</p></div><span class="tag wait">Your move</span></li>
+      <li><span class="num">7</span><div class="grow"><b>Booking-days mismatch</b><p>Owner: Kaira decision — her old site says Mon–Thu studio hours; calendars now book Mon–Fri 10–4. She confirms her real days, then the site copy gets matched.</p></div><span class="tag wait">Your decision</span></li>
+      <li><span class="num">8</span><div class="grow"><b>KP Rewards (Loyalty)</b><p>Waiting on Kaira: the old blocker is gone (site and funnels now exist), but Loyalty has no draft mode, so it gets created only after Kaira approves the structure.</p></div><span class="tag wait">Waiting · Kaira</span></li>
+      <li><span class="num">9</span><div class="grow"><b>Activate HighLevel login and connect Facebook/Instagram/YouTube</b><p>Owner: Kaira tap, with her own logins (LinkedIn is already connected). Note her Ask AI user is letstalk@kairapatrick.com while the activation invite went to her Yahoo address — flag the split so it becomes one clean account.</p></div><span class="tag wait">Your tap</span></li>
     </ul>
   </section>
 
